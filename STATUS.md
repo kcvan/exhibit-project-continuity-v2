@@ -1,9 +1,11 @@
 # STATUS — `exhibit-project-continuity` (*Close the folder. Keep the work.*)
 
-- **Generated (UTC):** `2026-12-07T07:12:20Z`
+- **Generated (UTC):** `2026-12-07T07:29:39Z`
 - **Observed Cold Grade:** `C1` (fresh isolated process + `close_fds=True` + macOS Seatbelt producer-read & network denial + producer execution directories & bare stores deleted)
 - **Pinned Toolchain:** `rustc-1.96.1-aarch64-apple-darwin:7c8c77080ce8ace9` (`rustc 1.96.1`, `aarch64-apple-darwin`, `git version 2.52.0`)
-- **Detached Handoff Archive SHA-256:** `b321438a7d99151b3beb3bdfcfc8ecd1bb96ed8e03a11d1d47a75f66d991fcf2`
+- **Proof Documents:** `STATUS.md` · `receipts/run_receipt.json` · `handoff/transfer_package.tar.gz` · `handoff/transfer_package.tar.gz.sha256` · `handoff/expected_population.json`
+- **Detached Handoff Archive SHA-256:** `b82590f8b32a2ec74fbf1cb980e98f14e906a3cf1cde7025005695789cce3c64`
+- **Committed Cold-Handoff Package:** `handoff/transfer_package.tar.gz` (`99948` bytes, verified SHA-256 `b82590f8b32a2ec74fbf1cb980e98f14e906a3cf1cde7025005695789cce3c64`)
 - **Fixture Safety Boundary:** All destructive controls (C07 Git GC pruning, C09 producer deletion, C16 sentinel write probe, C18 dematerialization) ran strictly inside disposable generated run roots; zero edits to sibling repositories.
 
 ## Claim Population Outcomes (§11)
@@ -42,7 +44,11 @@
 ## Live Browser Viewer Qualification (`C17 ProjectionStandingCourt`)
 
 - **Morning-After Viewer Court:** `PASS` (`liveRegionCount === 1`, `two_tab_zero_bleed = True`, `stale_pass_publish_disabled = True`)
-- **WCAG AA Contrast:** Dark Slate `93` text checked (min `8.13:1`, `0` violations) · Linen Light `146` text checked (min `6.89:1`, `0` violations)
+
+| Theme & State | Total Text Nodes | Passed | Failed | Not Applicable (Reasons) | Min Ratio |
+|---|---:|---:|---:|---|---:|
+| Dark Slate (proof drawer collapsed) | `147` | `93` | `0` | `54` (collapsed_details=53, sr_only_live_region=1) | `8.13:1` |
+| Linen Light (proof drawer expanded) | `147` | `146` | `0` | `1` (sr_only_live_region=1) | `6.89:1` |
 
 ## Explicitly Unresolved Higher Claims & Boundaries
 

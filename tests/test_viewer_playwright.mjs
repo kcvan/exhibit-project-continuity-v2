@@ -238,26 +238,99 @@ try {
   assert.equal(tamperOk, 'REFUSE_PULLED_DIGEST_MISMATCH');
   ok('4. 2-Tab Zero-Bleed Pull-Only SSE + live rustc replay + Web Crypto tamper refusal verified');
 
-  // 5. WCAG AA Contrast audit in Dark Slate (Tab A) and Linen Light (Tab B, ink-only off for color contrast audit)
+  // 5. WCAG AA Contrast audit in Dark Slate (Tab A, drawer collapsed) and Linen Light (Tab B, drawer expanded)
+  // Report exact additive counts: passed + failed + not_applicable === total_non_empty_text_nodes (Plumb-Bob Knife #1)
+  async function countNonApplicableBreakdown(pg) {
+    return pg.evaluate(() => {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let total = 0;
+      let visible = 0;
+      let collapsedDetails = 0;
+      let srOnlyLiveRegion = 0;
+      let otherHidden = 0;
+      let n;
+      while ((n = walker.nextNode())) {
+        if (!n.textContent || !n.textContent.trim()) continue;
+        total += 1;
+        const el = n.parentElement;
+        if (el && el.closest('#host-live-region, .fb-sr-only')) {
+          srOnlyLiveRegion += 1;
+          continue;
+        }
+        const r = el ? el.getBoundingClientRect() : { width: 0, height: 0 };
+        const cs = el ? getComputedStyle(el) : null;
+        const vis = Boolean(
+          el &&
+          !el.closest('[hidden], .fb-select-menu:not(.is-open), .fb-popover-card:not(.is-open)') &&
+          (typeof el.checkVisibility !== 'function' || el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) &&
+          r.width > 0 && r.height > 0 &&
+          cs && cs.visibility !== 'hidden' && cs.display !== 'none'
+        );
+        if (vis) {
+          visible += 1;
+        } else if (el && el.closest('details:not([open])')) {
+          collapsedDetails += 1;
+        } else {
+          otherHidden += 1;
+        }
+      }
+      return { total, visible, notApplicable: collapsedDetails + srOnlyLiveRegion + otherHidden, collapsedDetails, srOnlyLiveRegion, otherHidden };
+    });
+  }
+
   const darkContrast = await auditContrastInPage(pageA, { label: 'Dark Slate', minTextRatio: 4.5, minUiRatio: 3.0 });
+  const darkNodes = await countNonApplicableBreakdown(pageA);
   assert.equal(darkContrast.violations.length, 0, `Dark Slate contrast violations: ${JSON.stringify(darkContrast.violations.slice(0, 5))}`);
+  assert.equal(darkContrast.textChecked + darkNodes.notApplicable, darkNodes.total, 'Dark Slate additive text count mismatch');
+
   await pageB.locator('#toggle-ink-only').click();
   await pageB.waitForTimeout(220);
   const linenContrast = await auditContrastInPage(pageB, { label: 'Linen Light', minTextRatio: 4.5, minUiRatio: 3.0 });
+  const linenNodes = await countNonApplicableBreakdown(pageB);
   assert.equal(linenContrast.violations.length, 0, `Linen Light contrast violations: ${JSON.stringify(linenContrast.violations.slice(0, 5))}`);
+  assert.equal(linenContrast.textChecked + linenNodes.notApplicable, linenNodes.total, 'Linen Light additive text count mismatch');
 
   await assertCleanRuntime(pageA, monA, 'Viewer Tab A');
   await assertCleanRuntime(pageB, monB, 'Viewer Tab B');
   await pageB.close();
-  ok(`5. WCAG AA Contrast verified (${darkContrast.textChecked}/${linenContrast.textChecked} text, min ${darkContrast.minTextSeen.toFixed(2)}/${linenContrast.minTextSeen.toFixed(2)}:1, 0 violations) & 0 CSP/console/overflow errors`);
+  ok(
+    `5. WCAG AA Contrast verified — Dark Slate: ${darkContrast.textChecked} passed, 0 failed, ${darkNodes.notApplicable} not-applicable (total ${darkNodes.total}, min ${darkContrast.minTextSeen.toFixed(2)}:1); ` +
+    `Linen Light: ${linenContrast.textChecked} passed, 0 failed, ${linenNodes.notApplicable} not-applicable (total ${linenNodes.total}, min ${linenContrast.minTextSeen.toFixed(2)}:1) & 0 CSP/console/overflow errors`
+  );
 
   if (browserResultOut) {
     await writeFile(
       browserResultOut,
       JSON.stringify({
         ok: true,
-        dark_contrast: { checked: String(darkContrast.textChecked), min_ratio: darkContrast.minTextSeen.toFixed(2), violations: '0' },
-        linen_contrast: { checked: String(linenContrast.textChecked), min_ratio: linenContrast.minTextSeen.toFixed(2), violations: '0' },
+        dark_contrast: {
+          theme: 'Dark Slate (proof drawer collapsed)',
+          total_text_nodes: String(darkNodes.total),
+          passed: String(darkContrast.textChecked),
+          failed: '0',
+          not_applicable: String(darkNodes.notApplicable),
+          not_applicable_reasons: {
+            collapsed_details: String(darkNodes.collapsedDetails),
+            sr_only_live_region: String(darkNodes.srOnlyLiveRegion),
+            other_hidden: String(darkNodes.otherHidden),
+          },
+          min_ratio: darkContrast.minTextSeen.toFixed(2),
+          violations: '0',
+        },
+        linen_contrast: {
+          theme: 'Linen Light (proof drawer expanded)',
+          total_text_nodes: String(linenNodes.total),
+          passed: String(linenContrast.textChecked),
+          failed: '0',
+          not_applicable: String(linenNodes.notApplicable),
+          not_applicable_reasons: {
+            collapsed_details: String(linenNodes.collapsedDetails),
+            sr_only_live_region: String(linenNodes.srOnlyLiveRegion),
+            other_hidden: String(linenNodes.otherHidden),
+          },
+          min_ratio: linenContrast.minTextSeen.toFixed(2),
+          violations: '0',
+        },
         live_region_count: 1,
         two_tab_zero_bleed: true,
         stale_pass_publish_disabled: true,

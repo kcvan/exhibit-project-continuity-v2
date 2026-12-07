@@ -22,9 +22,16 @@ trap cleanup EXIT
 echo "=== 1. Court Suite 1: Python C01-C18, Canonical Serialization & CLI Families ==="
 python3 -B -m unittest discover -s tests -p "test_*.py" -v
 
-echo "=== 2. Authoritative 18-Court Run + Cold Receiver Artifact Generation ==="
+echo "=== 2. Authoritative 18-Court Run + Cold Receiver & Handoff Package Generation ==="
 SUITE_RAW="$WORK_TMP/suite_raw.json"
 python3 -B -m continuity.cli court run --run-root "$WORK_TMP/court_run" --out "$SUITE_RAW"
+
+mkdir -p "$ROOT/handoff"
+cp "$WORK_TMP/court_run/handoff_only/transfer_package.tar.gz" "$ROOT/handoff/transfer_package.tar.gz"
+cp "$WORK_TMP/court_run/transfer_package/transfer_package.tar.gz.sha256" "$ROOT/handoff/transfer_package.tar.gz.sha256"
+cp "$WORK_TMP/court_run/transfer_package/transfer_manifest.json" "$ROOT/handoff/transfer_manifest.json"
+cp "$WORK_TMP/court_run/handoff_only/expected_population.json" "$ROOT/handoff/expected_population.json"
+(cd "$ROOT/handoff" && shasum -a 256 -c transfer_package.tar.gz.sha256)
 
 echo "=== 3. Court Suite 2: Live Headless Chromium Morning-After Viewer (C17 + 2-Tab Zero-Bleed + WCAG) ==="
 BROWSER_RES="$WORK_TMP/browser_c17.json"
@@ -37,6 +44,7 @@ echo "=== 4. Generate STATUS.md & receipts/run_receipt.json From Observed Eviden
 python3 -B scripts/generate_status.py \
   --suite-in "$SUITE_RAW" \
   --browser-in "$BROWSER_RES" \
+  --handoff-dir "$ROOT/handoff" \
   --receipt-out "$ROOT/receipts/run_receipt.json" \
   --status-out "$ROOT/STATUS.md"
 

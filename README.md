@@ -34,10 +34,25 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -m continuity.viewer_server --port 43210
 # Open http://127.0.0.1:43210/
 ```
 
-Run Grade **C2 (Isolated Container)** when Docker is running:
+Run Grade **C2 (Isolated Container)** directly from the committed `handoff/` archive when Docker is running:
 
 ```bash
-./scripts/cold_replay_c2.sh <path/to/transfer_package.tar.gz> <detached_archive_sha256>
+./scripts/cold_replay_c2.sh \
+  handoff/transfer_package.tar.gz \
+  "$(awk '{print $1}' handoff/transfer_package.tar.gz.sha256)" \
+  handoff/expected_population.json
+```
+
+Run Grade **C3 (Independent Machine)** on a separate host (Python 3.11+, Git 2.38+, `rustc`) using only the committed `handoff/` archive + detached SHA-256:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m continuity.cli demo cold-replay \
+  --archive handoff/transfer_package.tar.gz \
+  --archive-sha256 "$(awk '{print $1}' handoff/transfer_package.tar.gz.sha256)" \
+  --expected-population handoff/expected_population.json \
+  --receiver-root /tmp/c3_receiver \
+  --report-out /tmp/c3_cold_report.json \
+  --cold-grade C3
 ```
 
 ---
