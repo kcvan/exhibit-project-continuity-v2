@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" data-density="standard">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Close the folder. Keep the work. — Morning-After Recovery Viewer</title>
+  <link rel="stylesheet" href="/tokens.css" />
+  <link rel="stylesheet" href="/primitives.css" />
+  <link rel="stylesheet" href="/style.css" />
+  <script src="/primitives.js" defer></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body data-ready="false">
+  <!-- SOLE page-wide ARIA live region (host-owned singleton: liveRegionCount === 1) -->
+  <div id="host-live-region" class="fb-sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <header id="top-bar" class="cont-topbar" data-fb-sticky-top="true">
+    <div class="cont-brand">
+      <h1 class="cont-title">Close the folder. Keep the work.</h1>
+      <p class="cont-subtitle">Morning-After Recovery Viewer · Bare SHA-256 Git + Pinned Rust Oracle + Seatbelt Confinement</p>
+    </div>
+
+    <div class="fb-bar cont-controls" data-align="center">
+      <button id="btn-toggle-sync" type="button" class="fb-btn" data-variant="quiet" aria-pressed="true">Sync: On</button>
+      <button id="btn-local-theme" type="button" class="fb-btn" data-variant="quiet" data-theme-mode="dark">Theme: Dark</button>
+      <button id="toggle-contrast-boost" type="button" class="fb-btn" data-variant="quiet" aria-pressed="false">Contrast+</button>
+      <button id="toggle-ink-only" type="button" class="fb-btn" data-variant="quiet" aria-pressed="false">Ink Only</button>
+      <a id="btn-download-receipt" class="fb-btn" data-variant="quiet" href="/receipt.json" download="continuity_run_receipt.json">Download Receipt</a>
+    </div>
+  </header>
+
+  <main id="workbench-grid" class="cont-grid">
+    <!-- Left Rail: Retained Attempts & 18-Court Vector -->
+    <aside id="pane-sidebar" class="fb-panel cont-rail" aria-label="Retained attempts and courts">
+      <div class="cont-pane-head">
+        <h2>Retained Attempts</h2>
+        <span id="cold-grade-badge" class="cont-tag">Grade C1</span>
+      </div>
+      <p class="cont-note">All names below (Aster, Wick, Pocket) are synthetic fixture identities. Zero Git worktrees exist on this receiver.</p>
+
+      <div id="attempt-selector-list" class="cont-attempt-list" role="group" aria-label="Select retained attempt"></div>
+
+      <section class="fb-panel-inset cont-card">
+        <div class="cont-pane-head">
+          <h3>Claim Populations</h3>
+          <span id="courts-summary-tag" class="cont-tag">18 Courts</span>
+        </div>
+        <div id="claim-populations-list" class="cont-kv-list"></div>
+      </section>
+    </aside>
+
+    <!-- Main Stage: Fixed-height Resident Monitor + Morning-After Card + 5 Questions + Expandable Proof -->
+    <section id="pane-main" class="cont-main" aria-label="Recovered proposal inspection">
+      <!-- Fixed-height zero-jump resident verdict monitor (NO role=status/alert inside; sole live region above) -->
+      <section id="host-resident-slot" class="fb-panel fb-resident cont-resident" aria-label="Receiver posture and last action">
+        <div class="cont-resident-grid">
+          <div class="cont-resident-col">
+            <div class="cont-mini-label">Imported Control Envelope</div>
+            <div id="res-control-carrier" class="cont-carrier-slot"></div>
+            <div id="res-control-meta" class="cont-meta-line">Standby</div>
+          </div>
+          <div class="cont-resident-col">
+            <div class="cont-mini-label">Last Receiver Action</div>
+            <div id="res-action-carrier" class="cont-carrier-slot"></div>
+            <div id="res-action-meta" class="cont-meta-line">Recovered from transfer bundle</div>
+          </div>
+          <div class="cont-resident-col">
+            <div class="cont-mini-label">Verified Snapshot SHA-256</div>
+            <div class="cont-carrier-slot" id="res-sync-carrier"></div>
+            <div id="res-digest-meta" class="cont-meta-line">pending</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Morning-After Proposal Card (Section 12.2 contract) -->
+      <section id="morning-after-card" class="fb-panel cont-hero-card">
+        <div class="cont-hero-head">
+          <div>
+            <div class="cont-hero-badges">
+              <span id="hero-synthetic-tag" class="cont-tag">Synthetic fixture · Recovered task</span>
+              <span id="hero-attribution-tag" class="cont-tag">Attribution</span>
+            </div>
+            <h2 id="hero-title" class="cont-hero-title">Wick's alternative — retained</h2>
+            <p id="hero-assessment-basis" class="cont-assessment-note">Assessment basis: imported control K1; live authority not contacted.</p>
+          </div>
+
+          <div class="fb-bar cont-action-bar" data-align="center">
+            <button id="btn-replay-attempt" type="button" class="fb-btn" data-variant="primary">Replay Historical World (rustc)</button>
+            <button id="btn-publish-unchanged" type="button" class="fb-btn" data-variant="quiet" disabled>Publish Unchanged</button>
+            <button id="btn-test-stale-refusal" type="button" class="fb-btn" data-variant="quiet">Test Stale Publish Refusal</button>
+          </div>
+        </div>
+
+        <!-- 5 Separate Standing Dimensions (NEVER collapsed into one pass/fail badge) -->
+        <div class="cont-standing-grid" aria-label="Five separate standing dimensions">
+          <div class="fb-panel-inset cont-standing-tile">
+            <div class="cont-mini-label">1. Retention</div>
+            <div id="dim-retention-carrier" class="cont-carrier-slot"></div>
+            <p id="dim-retention-text" class="cont-tile-text"></p>
+          </div>
+          <div class="fb-panel-inset cont-standing-tile">
+            <div class="cont-mini-label">2. Historical Evidence</div>
+            <div id="dim-historical-carrier" class="cont-carrier-slot"></div>
+            <p id="dim-historical-text" class="cont-tile-text"></p>
+          </div>
+          <div class="fb-panel-inset cont-standing-tile">
+            <div class="cont-mini-label">3. New Replay (Here)</div>
+            <div id="dim-replay-carrier" class="cont-carrier-slot"></div>
+            <p id="dim-replay-text" class="cont-tile-text"></p>
+          </div>
+          <div class="fb-panel-inset cont-standing-tile">
+            <div class="cont-mini-label">4. Current Publication</div>
+            <div id="dim-publication-carrier" class="cont-carrier-slot"></div>
+            <p id="dim-publication-text" class="cont-tile-text"></p>
+          </div>
+          <div class="fb-panel-inset cont-standing-tile">
+            <div class="cont-mini-label">5. Lineage</div>
+            <div id="dim-lineage-carrier" class="cont-carrier-slot"></div>
+            <p id="dim-lineage-text" class="cont-tile-text"></p>
+          </div>
+        </div>
+
+        <!-- The 5 Immediate Morning-After Questions -->
+        <div class="cont-questions-grid">
+          <article class="fb-panel-inset cont-card">
+            <h3>1. Why it mattered (Intent &amp; Preserved Behavior)</h3>
+            <p id="q1-intent" class="cont-body-text"></p>
+            <p id="q1-preserve" class="cont-note"></p>
+          </article>
+
+          <article class="fb-panel-inset cont-card">
+            <h3>3. Historical Composition &amp; Obligations</h3>
+            <p id="q3-summary" class="cont-body-text"></p>
+            <p id="q3-obligations" class="cont-note"></p>
+          </article>
+
+          <article class="fb-panel-inset cont-card">
+            <h3>4. Why Unchanged Publication Is Refused Now</h3>
+            <p id="q4-stale" class="cont-body-text"></p>
+            <p id="q4-join" class="cont-note"></p>
+          </article>
+
+          <article class="fb-panel-inset cont-card">
+            <h3>5. Open Question &amp; Separately Attributed Successor</h3>
+            <p id="q5-open-question" class="cont-body-text"></p>
+            <p id="q5-successor" class="cont-note"></p>
+          </article>
+        </div>
+
+        <article class="fb-panel-inset cont-card">
+          <h3>2. Exact Edits Recovered Directly From Bare Git Objects</h3>
+          <p id="q2-desc" class="cont-note"></p>
+          <pre id="q2-diff" class="cont-diff-pre"></pre>
+        </article>
+
+        <!-- Expandable Proof & 18-Court Vector Drawer -->
+        <details id="proof-drawer" class="fb-panel-inset cont-drawer">
+          <summary class="cont-drawer-summary">Expandable Proof View · 64-Hex OIDs, 18 Named Courts (C01–C18) &amp; Unresolved Boundaries</summary>
+          <div class="cont-drawer-body">
+            <div id="proof-oids-list" class="cont-kv-list"></div>
+            <h4>All 18 Named Courts (C01–C18)</h4>
+            <div id="proof-courts-list" class="cont-kv-list"></div>
+            <h4>Explicitly Unresolved Boundaries</h4>
+            <div id="proof-unresolved-list" class="cont-kv-list"></div>
+          </div>
+        </details>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
