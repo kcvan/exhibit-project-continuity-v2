@@ -40,15 +40,21 @@ from .records import (
     sha256_file,
     validate_decimal_int,
 )
+from .toolchain import (
+    continuity_search_path,
+    resolve_rustc_bin,
+    validate_rustc_release,
+    xcrun_db_cache_regexes,
+)
 
-DEFAULT_RUSTC_BIN = shutil.which("rustc") or "/opt/homebrew/bin/rustc"
+DEFAULT_RUSTC_BIN = resolve_rustc_bin()
 DEFAULT_SANDBOX_EXEC = "/usr/bin/sandbox-exec"
 
 
 def _allowlisted_exec_env(tmp_dir: Path) -> Dict[str, str]:
     """Minimal allowlisted environment — zero ambient credentials, zero network proxies."""
     return {
-        "PATH": "/opt/homebrew/bin:/usr/bin:/bin",
+        "PATH": continuity_search_path(),
         "LC_ALL": "C",
         "HOME": "/nonexistent",
         "TMPDIR": str(tmp_dir),
@@ -104,6 +110,8 @@ def collect_toolchain_inventory(
     sandbox_exists = Path(DEFAULT_SANDBOX_EXEC).exists()
     sandbox_sha = sha256_file(Path(DEFAULT_SANDBOX_EXEC)) if sandbox_exists else None
 
+    validate_rustc_release(release, rustc_real)
+
     inv = {
         "schema": "toolchain-inventory.v1",
         "rustc_bin": rustc_real,
@@ -133,8 +141,17 @@ def build_seatbelt_write_confined_profile(
     allowed_write_dirs: Sequence[Path],
     denied_read_dirs: Sequence[Path] = (),
 ) -> str:
-    """macOS Seatbelt MACF profile: deny network, deny all filesystem writes with SIGKILL outside allowed dirs."""
+    """macOS Seatbelt profile: confine writes while permitting only xcrun's cache files.
+
+    clang/xcrun unconditionally rewrite xcrun_db through an atomic xcrun_db-XXXXXXXX
+    temporary file in the per-user macOS T directory.  The allowlist names only those
+    two cache-file shapes in that exact directory; the containing temp directory remains
+    denied, as does every other filesystem write outside the ceremony directories.
+    """
     allow_clauses = " ".join(f'(subpath "{str(Path(d).resolve())}")' for d in allowed_write_dirs)
+    xcrun_clauses = " ".join(f'(regex #"{pattern}")' for pattern in xcrun_db_cache_regexes())
+    if xcrun_clauses:
+        allow_clauses = f"{allow_clauses} {xcrun_clauses}"
     deny_read = ""
     if denied_read_dirs:
         read_clauses = " ".join(f'(subpath "{str(Path(d).resolve())}")' for d in denied_read_dirs)

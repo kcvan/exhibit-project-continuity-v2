@@ -1,4 +1,10 @@
-# `exhibit-project-continuity` — *Close the folder. Keep the work.*
+# `exhibit-project-continuity-v2` — *Close the folder. Keep the work.*
+
+> **Lineage — successor, never same-as.** This repository is the self-encapsulated successor of [`kcvan/exhibit-project-continuity`](https://github.com/kcvan/exhibit-project-continuity), copied from predecessor commit [`3d935d86466ffed4bf770427cae2da851757250b`](https://github.com/kcvan/exhibit-project-continuity/commit/3d935d86466ffed4bf770427cae2da851757250b). The predecessor remains frozen and is not modified here or treated as interchangeable with this successor.
+>
+> **Why this successor exists:** an independent stranger cold-replay of the predecessor verified the content but could not complete the documented ceremony on stock macOS for environmental reasons: the Seatbelt profile killed clang/xcrun's atomic `xcrun_db-*` cache writes, `/usr/bin/git` was the xcode-select trampoline rather than real Git, a rustup `rustc` proxy touched `~/.rustup` inside confinement, and stock `python3` was 3.9 rather than 3.11+. During successor verification, `/usr/bin/cc` was also found to be an xcode-select trampoline on a stock-style host.
+>
+> **What changed:** v2 adds `scripts/bootstrap_macos.sh`, repo-local tool shims under `.toolchain/bin` (real Homebrew Git, Python 3.12, the real pinned rustup `rustc` binary, and real clang as `cc`), xcrun cache priming, a narrow per-user `xcrun_db`/`xcrun_db-XXXXXXXX` (exactly eight alphanumeric suffix characters) Seatbelt write allowlist, pinned Playwright installation, and vendored browser-test/viewer assets. It does **not** weaken the sandbox: network remains denied and every write outside ceremony directories, `/dev/null`, `/dev/dtracehelper`, and the two exact xcrun cache-file shapes remains SIGKILLed.
 
 > **Kite's build brief (v0.1, 2026-12-06):** *"Build the morning after. Someone else's proposal won yesterday. Open Wick's alternative in an environment that never had Wick's checkout. Recover why it mattered, its exact edits, the obligations it was tested against, its historical evidence, and the question still open. Run it again through a real compiler. Explain why its old success does not authorize publication against today's project. Then let another participant make a successor under their own name and authority. The folder can disappear. The contribution must remain intelligible and recoverable."*
 
@@ -18,20 +24,36 @@
 
 ---
 
-## Quick Start & Full Verification
+## Zero-Guessing macOS Quick Start
 
-Run the complete acceptance suite (`C01–C18`, CLI end-to-end, live headless Chromium Morning-After Viewer `C17` + 2-tab zero-bleed + WCAG contrast, `STATUS.md` & `receipts/run_receipt.json` generation, and zero-bytecode check):
+On macOS, a stranger needs only these commands:
 
 ```bash
-chmod +x verify.sh scripts/cold_replay_c2.sh
+git clone https://github.com/kcvan/exhibit-project-continuity-v2.git
+cd exhibit-project-continuity-v2
+./scripts/bootstrap_macos.sh
 ./verify.sh
 ```
 
-Launch the interactive **Morning-After Recovery Viewer** locally (open two browser tabs at the printed loopback URL to inspect Wick's retained alternative, trigger live `rustc` replays, and verify zero experiential bleed):
+`bootstrap_macos.sh` is idempotent. It installs or reuses Homebrew Git, Python 3.12, rustup's pinned `1.96.1` toolchain, Node, pinned Playwright/Chromium, and Apple's clang; links the exact tools into repo-local `.toolchain/bin`; primes xcrun caches outside confinement; and runs a sandboxed Rust linker smoke test. The first run may require macOS administrator approval for Homebrew or Apple developer tools. If Apple's developer tools are absent, the script invokes `xcode-select --install` and waits for that Apple installer to finish.
+
+Use the repo-local Python for direct commands — do not use stock `/usr/bin/python3` (3.9 on stock macOS):
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -B -m continuity.viewer_server --port 43210
+.toolchain/bin/python3 -B -m continuity.viewer_server --port 43210
 # Open http://127.0.0.1:43210/
+```
+
+Run Grade **C3 (Independent Machine)** on a separate bootstrapped host using only the committed `handoff/` archive + detached SHA-256:
+
+```bash
+.toolchain/bin/python3 -B -m continuity.cli demo cold-replay \
+  --archive handoff/transfer_package.tar.gz \
+  --archive-sha256 "$(awk '{print $1}' handoff/transfer_package.tar.gz.sha256)" \
+  --expected-population handoff/expected_population.json \
+  --receiver-root /tmp/c3_receiver \
+  --report-out /tmp/c3_cold_report.json \
+  --cold-grade C3
 ```
 
 Run Grade **C2 (Isolated Container)** directly from the committed `handoff/` archive when Docker is running:
@@ -43,23 +65,19 @@ Run Grade **C2 (Isolated Container)** directly from the committed `handoff/` arc
   handoff/expected_population.json
 ```
 
-Run Grade **C3 (Independent Machine)** on a separate host (Python 3.11+, Git 2.38+, `rustc`) using only the committed `handoff/` archive + detached SHA-256:
+---
 
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 -B -m continuity.cli demo cold-replay \
-  --archive handoff/transfer_package.tar.gz \
-  --archive-sha256 "$(awk '{print $1}' handoff/transfer_package.tar.gz.sha256)" \
-  --expected-population handoff/expected_population.json \
-  --receiver-root /tmp/c3_receiver \
-  --report-out /tmp/c3_cold_report.json \
-  --cold-grade C3
-```
+## Platform Ceiling
+
+- **macOS:** the full `C01–C18` ceremony is supported after `./scripts/bootstrap_macos.sh`; `C16` and the Seatbelt cold-worker boundary are exercised for real.
+- **Linux/other non-macOS hosts:** the Python, Git, Rust, transfer, and container paths can run when Python 3.11+, Git 2.38+, and pinned `rustc 1.96.1` are installed, but `/usr/bin/sandbox-exec` is absent. `C16` is therefore honestly `UNRESOLVED`, not silently green. The full macOS confinement claim cannot be established on Linux.
+- **Production authentication, power-loss durability, live deployment, C2, and C3:** remain explicitly unresolved unless their separate external evidence exists. See `STATUS.md` after verification.
 
 ---
 
 ## CLI Command Families (§12.1)
 
-All commands run with `PYTHONDONTWRITEBYTECODE=1 python3 -B -m continuity.cli ...`:
+All commands run with `.toolchain/bin/python3 -B -m continuity.cli ...` after bootstrap (or another explicitly selected Python 3.11+ on non-macOS):
 
 - `demo produce --root <dir> [--export-dir <dir>]`
 - `demo cold-replay --archive <tar.gz> --archive-sha256 <hex> --receiver-root <dir> --report-out <json>`
@@ -70,6 +88,15 @@ All commands run with `PYTHONDONTWRITEBYTECODE=1 python3 -B -m continuity.cli ..
 - `retention verify --root <dir> --attempt attempt-wick-b`
 - `transfer export --root <dir> --out-dir <dir>` / `transfer import --archive <tar.gz> --archive-sha256 <hex> --receiver-root <dir>`
 - `court run --run-root <dir> --out <receipt.json>`
+
+---
+
+## Self-Containment Notes
+
+- `web/tokens.css`, `web/primitives.css`, and `web/primitives.js` are vendored from `kcvan/gp8th-flow-board-zlayer` at commit `a92abe09eeeadd09fdb7e03e1e7b33530dfd1423` so the viewer no longer requires a sibling checkout.
+- `tests/falsifier_contract.mjs` is vendored from the same source commit so the browser court no longer imports `../gp8th-flow-board-zlayer`.
+- `.toolchain/`, `node_modules/`, and Playwright browsers are generated locally by bootstrap and intentionally not committed.
+- The committed `handoff/` archive is regenerated by `./verify.sh` using the pinned toolchain inventory observed during that verification run.
 
 ---
 

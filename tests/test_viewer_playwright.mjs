@@ -22,7 +22,7 @@ const playwrightSpec = process.env.PLAYWRIGHT_MODULE || 'playwright';
 const { chromium } = await import(playwrightSpec);
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined;
 
-const falsifierPath = path.join(root, '..', 'gp8th-flow-board-zlayer', 'kit_bundle', 'falsifier_contract.mjs');
+const falsifierPath = path.join(root, 'tests', 'falsifier_contract.mjs');
 const { auditContrastInPage } = await import(pathToFileURL(falsifierPath).href);
 
 const capturesDir = path.join(root, 'captures');
@@ -74,7 +74,7 @@ async function startServer() {
   if (preReceiverRoot && preSuiteReceipt) {
     args.push('--receiver-root', preReceiverRoot, '--suite-receipt', preSuiteReceipt);
   }
-  proc = spawn('python3', args, {
+  proc = spawn(process.env.CONTINUITY_PYTHON || 'python3', args, {
     cwd: root,
     stdio: 'ignore',
     env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' },

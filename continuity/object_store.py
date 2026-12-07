@@ -26,13 +26,14 @@ from .records import (
     validate_oid,
     zero_oid,
 )
+from .toolchain import continuity_search_path, resolve_git_bin
 
-DEFAULT_GIT_BIN = shutil.which("git") or "/opt/homebrew/bin/git"
+DEFAULT_GIT_BIN = resolve_git_bin()
 
 
 def _clean_git_env(extra: Optional[Mapping[str, str]] = None) -> Dict[str, str]:
     env = {
-        "PATH": os.environ.get("PATH", "/opt/homebrew/bin:/usr/bin:/bin"),
+        "PATH": continuity_search_path(),
         "HOME": "/nonexistent",
         "GIT_CONFIG_NOSYSTEM": "1",
         "GIT_CONFIG_GLOBAL": "/dev/null",

@@ -36,6 +36,7 @@ from .records import (
     sha256_file,
 )
 from .runner import DEFAULT_SANDBOX_EXEC, build_seatbelt_write_confined_profile, collect_toolchain_inventory
+from .toolchain import continuity_search_path
 
 
 def _write_deterministic_tar_gz(target_tar: Path, files: Sequence[Tuple[str, bytes, int]]) -> str:
@@ -368,7 +369,7 @@ def run_isolated_cold_subprocess(
         py_argv.extend(["--expected-population", str(Path(expected_population_json).resolve())])
 
     clean_env = {
-        "PATH": "/opt/homebrew/bin:/usr/bin:/bin",
+        "PATH": continuity_search_path(),
         "LC_ALL": "C",
         "HOME": "/nonexistent",
         "TMPDIR": str(tmp_dir),

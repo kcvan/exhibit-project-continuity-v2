@@ -38,7 +38,7 @@ def render_status_md(suite: dict, browser_res: dict | None, handoff_info: dict |
     toolchain_id = _require_non_empty("toolchain_id", tc.get("toolchain_id", ""))
 
     lines = [
-        "# STATUS — `exhibit-project-continuity` (*Close the folder. Keep the work.*)",
+        "# STATUS — `exhibit-project-continuity-v2` (*Close the folder. Keep the work.*)",
         "",
         f"- **Generated (UTC):** `{finished}`",
         f"- **Observed Cold Grade:** `{cold_grade}` (fresh isolated process + `close_fds=True` + macOS Seatbelt producer-read & network denial + producer execution directories & bare stores deleted)",

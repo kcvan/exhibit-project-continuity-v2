@@ -1,0 +1,12 @@
+{
+  "name": "exhibit-project-continuity-v2",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Self-encapsulated successor of exhibit-project-continuity",
+  "scripts": {
+    "install:browsers": "playwright install chromium"
+  },
+  "dependencies": {
+    "playwright": "1.65.2"
+  }
+}

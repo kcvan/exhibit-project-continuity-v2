@@ -1,0 +1,328 @@
+/* Product Edition: Drafting Slate & Linen Light (GPDS-LAW-CARD §2, blind 8-slot fill + Tunable Feel Tokens).
+   All 8 edition slots resolve on :root and inherit into HTML and SVG.
+   Zero opacity declarations (D-22); zero rgba/hsla calls; opaque verified palettes for both themes. */
+
+/* ============================================================================
+   1. DARK SLATE EDITION (Default, :root) — 8 GPDS Edition Slots
+   ============================================================================ */
+:root {
+  color-scheme: dark;
+
+  /* 1. Posture bindings (L1: earned authority postures ONLY — never decorative) */
+  --posture-admitted: #6fd3a7;
+  --posture-projection: #8eb8ff;
+  --posture-refused: #ff948b;
+  --posture-held: #e8c468;
+
+  /* 2. Ink (L2/L2a: survives color drain; secondary is one measured step >= 4.5:1 on all 5 surfaces) */
+  --ink: #edf0f4;
+  --ink-secondary: #b4bcc7;
+
+  /* 3. Surface tiers (5 tonal steps, zero sectioning borders between them) */
+  --surface-0: #111315;
+  --surface-1: #181b1f;
+  --surface-2: #20242a;
+  --surface-3: #292f37;
+  --surface-4: #333a44;
+
+  /* 4. Type roles (display / body / machine — edition-owned, no Inter/Roboto) */
+  --type-display: 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --type-body: 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --type-machine: 'SFMono-Regular', ui-monospace, 'Menlo', Consolas, monospace;
+
+  /* 5. Radius / body scale + local hit-region profile (FLOW-WEB-POINTER-44) */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --body-standard: 44px;
+  --body-compact: 32px;
+  --hit-floor: 44px; /* FLOW-WEB-POINTER-44: immutable local web pointer floor. */
+
+  /* 6. Motion curve (1 easing + 3 durations) */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fast: 90ms;
+  --normal: 160ms;
+  --calm: 240ms;
+
+  /* 7. Density unit (grid step; all spacing is a multiple) */
+  --unit: 4px;
+
+  /* 8. Focus treatment (color-independent; survives color drain) */
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --focus-color: #edf0f4;
+}
+
+/* L2 live color-drain conformance mode (all postures drain to ink; geometry + dash + word remain distinct) */
+:root[data-ink-only="true"] {
+  --posture-admitted: #edf0f4;
+  --posture-projection: #edf0f4;
+  --posture-refused: #edf0f4;
+  --posture-held: #edf0f4;
+}
+
+/* L2a contrastBoost conformance mode (raises BOTH text AND strokes >= 7.0:1 across all 5 surfaces) */
+:root[data-contrast-boost="true"] {
+  --posture-admitted: #92ebc1;
+  --posture-projection: #b3d0ff;
+  --posture-refused: #ffb6b0;
+  --posture-held: #f5db8c;
+  --ink: #ffffff;
+  --ink-secondary: #d6dce5;
+  --surface-0: #08090a;
+  --surface-1: #0f1114;
+  --surface-2: #16191e;
+  --surface-3: #1e2229;
+  --surface-4: #262b34;
+  --focus-color: #ffffff;
+}
+
+:root[data-contrast-boost="true"][data-ink-only="true"] {
+  --posture-admitted: #ffffff;
+  --posture-projection: #ffffff;
+  --posture-refused: #ffffff;
+  --posture-held: #ffffff;
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-theme="linen"]):not([data-contrast-boost="false"]) {
+    --posture-admitted: #92ebc1;
+    --posture-projection: #b3d0ff;
+    --posture-refused: #ffb6b0;
+    --posture-held: #f5db8c;
+    --ink: #ffffff;
+    --ink-secondary: #d6dce5;
+    --surface-0: #08090a;
+    --surface-1: #0f1114;
+    --surface-2: #16191e;
+    --surface-3: #1e2229;
+    --surface-4: #262b34;
+    --focus-color: #ffffff;
+  }
+}
+
+/* ============================================================================
+   2. LINEN LIGHT EDITION (:root[data-theme="linen"]) — Independently Verified
+   ============================================================================ */
+:root[data-theme="linen"] {
+  color-scheme: light;
+
+  --posture-admitted: #185630;   /* min 5.19:1 across --surface-0..4 */
+  --posture-projection: #184a70; /* min 5.56:1 across --surface-0..4 */
+  --posture-refused: #8e211b;    /* min 5.26:1 across --surface-0..4 */
+  --posture-held: #644000;       /* min 5.51:1 across --surface-0..4 */
+
+  --ink: #23221f;                /* min 9.49:1 across --surface-0..4 */
+  --ink-secondary: #45423b;      /* min 5.98:1 across --surface-0..4 */
+
+  --surface-0: #eee7db;          /* crisp warm paper / field well / page ground */
+  --surface-1: #e4dbcc;          /* soft header / nav / disclosure ground */
+  --surface-2: #ded5c7;          /* panel tier */
+  --surface-3: #d8cebf;          /* control / card tier */
+  --surface-4: #cfc7ba;          /* hover / active / selected tier */
+
+  --focus-color: #23221f;
+}
+
+:root[data-theme="linen"][data-ink-only="true"] {
+  --posture-admitted: #23221f;
+  --posture-projection: #23221f;
+  --posture-refused: #23221f;
+  --posture-held: #23221f;
+}
+
+:root[data-theme="linen"][data-contrast-boost="true"] {
+  --posture-admitted: #0c401f;   /* min 7.31:1 across boost --surface-0..4 */
+  --posture-projection: #0e395b; /* min 7.36:1 across boost --surface-0..4 */
+  --posture-refused: #6f110d;    /* min 7.33:1 across boost --surface-0..4 */
+  --posture-held: #4e3000;       /* min 7.40:1 across boost --surface-0..4 */
+
+  --ink: #121210;                /* min 11.54:1 */
+  --ink-secondary: #2e2c26;      /* min 8.59:1 */
+
+  --surface-0: #f7f2e8;
+  --surface-1: #ede6d9;
+  --surface-2: #e5ddcf;
+  --surface-3: #ded4c4;
+  --surface-4: #d4cab6;
+
+  --focus-color: #121210;
+}
+
+:root[data-theme="linen"][data-contrast-boost="true"][data-ink-only="true"] {
+  --posture-admitted: #121210;
+  --posture-projection: #121210;
+  --posture-refused: #121210;
+  --posture-held: #121210;
+}
+
+@media (prefers-contrast: more) {
+  :root[data-theme="linen"]:not([data-contrast-boost="false"]) {
+    --posture-admitted: #0c401f;
+    --posture-projection: #0e395b;
+    --posture-refused: #6f110d;
+    --posture-held: #4e3000;
+    --ink: #121210;
+    --ink-secondary: #2e2c26;
+    --surface-0: #f7f2e8;
+    --surface-1: #ede6d9;
+    --surface-2: #e5ddcf;
+    --surface-3: #ded4c4;
+    --surface-4: #d4cab6;
+    --focus-color: #121210;
+  }
+}
+
+/* ============================================================================
+   3. TUNABLE FEEL TOKENS (Edit values here or toggle live via /kit)
+   Boundary & grip colors clear >= 3.0:1 UI contrast; density/grip never drop
+   below --hit-floor (44px) or minimum 24px splitter drag lane.
+   ============================================================================ */
+:root {
+  /* Control borders & splitter grip ink (Dark Slate defaults) */
+  --feel-border-control: #8c96a4; /* min 3.83:1 across dark --surface-0..4 */
+  --feel-border-subtle: #7c8694;  /* min 3.11:1 across dark --surface-0..4 */
+  --feel-grip-bg: #91a39b;        /* min 4.33:1 across dark --surface-0..4, 5.88:1 on --surface-2 */
+  --feel-grip-hover: #b4bcc7;     /* min 5.99:1 across dark --surface-0..4 */
+  --feel-grip-dot: #1f2a26;       /* 5.58:1 inside --feel-grip-bg */
+
+  /* Density preset: standard (default) */
+  --feel-pad-x: 16px;
+  --feel-pad-y: 8px;
+  --feel-gap: 14px;
+  --feel-panel-pad: 20px;
+  --feel-outer-pad: 24px;
+  --feel-control-h: 44px;
+  --feel-row-pad-y: 10px;
+  --feel-resident-status-h: 72px;
+  --feel-resident-alert-h: 136px;
+
+  /* Splitter grabber lane: 24px (default, >= 24px floor) */
+  --feel-grip-lane: 24px;
+  --feel-grip-pill-w: 6px;
+  --feel-grip-pill-h: 64px;
+  --feel-grip-dot-size: 2.5px;
+
+  /* Popover, scroll overflow cues, workbench reflow & motion feel */
+  --feel-scroll-scrim-h: 28px;
+  --feel-scroll-stack-h: 12px;
+  --feel-menu-gap: 4px;
+  --feel-menu-max-h: 260px;
+  --feel-pane-floor: 420px;
+  --feel-inspector-width: 320px;
+  --feel-inspector-min: 288px;
+  --feel-inspector-max: 416px;
+  --feel-tooltip-delay: 350ms;
+  --feel-motion-fast: var(--fast);
+}
+
+:root[data-contrast-boost="true"] {
+  --feel-border-control: #b2bcc9;
+  --feel-border-subtle: #9aa4b2;
+  --feel-grip-bg: #b2c4bc;
+  --feel-grip-hover: #ffffff;
+  --feel-grip-dot: #131816;
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-theme="linen"]):not([data-contrast-boost="false"]) {
+    --feel-border-control: #b2bcc9;
+    --feel-border-subtle: #9aa4b2;
+    --feel-grip-bg: #b2c4bc;
+    --feel-grip-hover: #ffffff;
+    --feel-grip-dot: #131816;
+  }
+}
+
+:root[data-theme="linen"] {
+  --feel-border-control: #615b4f; /* min 4.02:1 across linen --surface-0..4 */
+  --feel-border-subtle: #70695d;  /* min 3.24:1 across linen --surface-0..4 */
+  --feel-grip-bg: #5d584e;        /* min 4.22:1 across linen --surface-0..4, 4.86:1 on --surface-2 */
+  --feel-grip-hover: #23221f;     /* min 9.49:1 across linen --surface-0..4 */
+  --feel-grip-dot: #eee7db;       /* 5.75:1 inside --feel-grip-bg */
+}
+
+:root[data-theme="linen"][data-contrast-boost="true"] {
+  --feel-border-control: #464137;
+  --feel-border-subtle: #5b554a;
+  --feel-grip-bg: #464137;
+  --feel-grip-hover: #121210;
+  --feel-grip-dot: #f7f2e8;
+}
+
+@media (prefers-contrast: more) {
+  :root[data-theme="linen"]:not([data-contrast-boost="false"]) {
+    --feel-border-control: #464137;
+    --feel-border-subtle: #5b554a;
+    --feel-grip-bg: #464137;
+    --feel-grip-hover: #121210;
+    --feel-grip-dot: #f7f2e8;
+  }
+}
+
+/* Density Presets (never reduce --feel-control-h below --hit-floor: 44px) */
+:root[data-density="compact"] {
+  --feel-pad-x: 10px;
+  --feel-pad-y: 6px;
+  --feel-gap: 8px;
+  --feel-panel-pad: 12px;
+  --feel-outer-pad: 16px;
+  --feel-control-h: 44px;
+  --feel-row-pad-y: 8px;
+  --feel-resident-status-h: 64px;
+  --feel-resident-alert-h: 124px;
+}
+
+:root[data-density="standard"] {
+  --feel-pad-x: 16px;
+  --feel-pad-y: 8px;
+  --feel-gap: 14px;
+  --feel-panel-pad: 20px;
+  --feel-outer-pad: 24px;
+  --feel-control-h: 44px;
+  --feel-row-pad-y: 10px;
+  --feel-resident-status-h: 72px;
+  --feel-resident-alert-h: 136px;
+}
+
+:root[data-density="comfortable"] {
+  --feel-pad-x: 18px;
+  --feel-pad-y: 10px;
+  --feel-gap: 16px;
+  --feel-panel-pad: 24px;
+  --feel-outer-pad: 28px;
+  --feel-control-h: 48px;
+  --feel-row-pad-y: 12px;
+  --feel-resident-status-h: 84px;
+  --feel-resident-alert-h: 152px;
+}
+
+/* Grabber Lane Presets (24 / 28 / 32px) */
+:root[data-grip="24"] {
+  --feel-grip-lane: 24px;
+  --feel-grip-pill-w: 6px;
+  --feel-grip-pill-h: 56px;
+  --feel-grip-dot-size: 2.5px;
+}
+
+:root[data-grip="28"] {
+  --feel-grip-lane: 28px;
+  --feel-grip-pill-w: 7px;
+  --feel-grip-pill-h: 64px;
+  --feel-grip-dot-size: 3px;
+}
+
+:root[data-grip="32"] {
+  --feel-grip-lane: 32px;
+  --feel-grip-pill-w: 8px;
+  --feel-grip-pill-h: 72px;
+  --feel-grip-dot-size: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --feel-motion-fast: 0ms;
+  }
+}

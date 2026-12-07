@@ -1,11 +1,11 @@
-# STATUS — `exhibit-project-continuity` (*Close the folder. Keep the work.*)
+# STATUS — `exhibit-project-continuity-v2` (*Close the folder. Keep the work.*)
 
-- **Generated (UTC):** `2026-12-07T07:29:39Z`
+- **Generated (UTC):** `2026-12-07T19:26:10Z`
 - **Observed Cold Grade:** `C1` (fresh isolated process + `close_fds=True` + macOS Seatbelt producer-read & network denial + producer execution directories & bare stores deleted)
-- **Pinned Toolchain:** `rustc-1.96.1-aarch64-apple-darwin:7c8c77080ce8ace9` (`rustc 1.96.1`, `aarch64-apple-darwin`, `git version 2.52.0`)
+- **Pinned Toolchain:** `rustc-1.96.1-aarch64-apple-darwin:9d1603bd7f9b1328` (`rustc 1.96.1`, `aarch64-apple-darwin`, `git version 2.56.1`)
 - **Proof Documents:** `STATUS.md` · `receipts/run_receipt.json` · `handoff/transfer_package.tar.gz` · `handoff/transfer_package.tar.gz.sha256` · `handoff/expected_population.json`
-- **Detached Handoff Archive SHA-256:** `b82590f8b32a2ec74fbf1cb980e98f14e906a3cf1cde7025005695789cce3c64`
-- **Committed Cold-Handoff Package:** `handoff/transfer_package.tar.gz` (`99948` bytes, verified SHA-256 `b82590f8b32a2ec74fbf1cb980e98f14e906a3cf1cde7025005695789cce3c64`)
+- **Detached Handoff Archive SHA-256:** `50ac727b4756fb348ceaf469fcfc2d9c7196a03bb76e4219118167bb37448894`
+- **Committed Cold-Handoff Package:** `handoff/transfer_package.tar.gz` (`101736` bytes, verified SHA-256 `50ac727b4756fb348ceaf469fcfc2d9c7196a03bb76e4219118167bb37448894`)
 - **Fixture Safety Boundary:** All destructive controls (C07 Git GC pruning, C09 producer deletion, C16 sentinel write probe, C18 dematerialization) ran strictly inside disposable generated run roots; zero edits to sibling repositories.
 
 ## Claim Population Outcomes (§11)

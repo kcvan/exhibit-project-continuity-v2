@@ -1,6 +1,6 @@
 # Grade C2 — Isolated Container Cold-Receiver Image (honestly UNRESOLVED unless executed under Docker/OCI)
 # Contains ONLY Python 3, Git >= 2.38 (sha256 bundle support), and Rust compiler — ZERO producer mounts, ZERO network during replay.
-FROM rust:1.86-slim-bookworm
+FROM rust:1.96.1-slim-bookworm
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git python3 ca-certificates \

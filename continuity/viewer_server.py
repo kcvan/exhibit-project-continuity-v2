@@ -1,6 +1,6 @@
 """Loopback-only strict-CSP Morning-After Viewer HTTP server with pull-only SSE.
 
-Reuses sibling ../gp8th-flow-board-zlayer/web/{tokens.css, primitives.css, primitives.js} strictly read-only.
+Uses vendored web/{tokens.css, primitives.css, primitives.js} so the viewer is self-contained.
 Never pushes full state over SSE — GET /events emits ONLY lightweight `control_available` digest notices;
 tabs pull /api { action: "state.get" } themselves and verify SHA-256 via Web Crypto before rendering.
 """
@@ -24,7 +24,6 @@ from .records import canonical_json_bytes, parse_canonical_json_bytes, sha256_ca
 from .runner import execute_world_roundtrip
 
 EXHIBIT_ROOT = Path(__file__).resolve().parent.parent
-FLOW_BOARD_WEB = (EXHIBIT_ROOT.parent / "gp8th-flow-board-zlayer" / "web").resolve()
 
 CSP_HEADER = (
     "default-src 'none'; "
@@ -107,9 +106,9 @@ def _build_static_assets() -> Dict[str, tuple[str, bytes]]:
         "/index.html": ("text/html; charset=utf-8", EXHIBIT_ROOT / "web" / "index.html"),
         "/style.css": ("text/css; charset=utf-8", EXHIBIT_ROOT / "web" / "style.css"),
         "/app.js": ("application/javascript; charset=utf-8", EXHIBIT_ROOT / "web" / "app.js"),
-        "/tokens.css": ("text/css; charset=utf-8", FLOW_BOARD_WEB / "tokens.css"),
-        "/primitives.css": ("text/css; charset=utf-8", FLOW_BOARD_WEB / "primitives.css"),
-        "/primitives.js": ("application/javascript; charset=utf-8", FLOW_BOARD_WEB / "primitives.js"),
+        "/tokens.css": ("text/css; charset=utf-8", EXHIBIT_ROOT / "web" / "tokens.css"),
+        "/primitives.css": ("text/css; charset=utf-8", EXHIBIT_ROOT / "web" / "primitives.css"),
+        "/primitives.js": ("application/javascript; charset=utf-8", EXHIBIT_ROOT / "web" / "primitives.js"),
     }
     missing = [str(p) for _, p in specs.values() if not p.exists()]
     if missing:

@@ -26,13 +26,13 @@ if [ -n "$EXP_POP_ARG" ] && [ -f "$EXP_POP_ARG" ]; then
   EXTRA_ARGS+=(--expected-population /handoff/expected_population.json)
 fi
 
-docker build -t exhibit-project-continuity-c2:latest "$REPO_ROOT"
+docker build -t exhibit-project-continuity-v2-c2:latest "$REPO_ROOT"
 docker run --rm \
   --network=none \
   -v "$ARCHIVE_PATH:/handoff/transfer_package.tar.gz:ro" \
   "${EXTRA_MOUNTS[@]}" \
   -v "$OUT_DIR:/out:rw" \
-  exhibit-project-continuity-c2:latest \
+  exhibit-project-continuity-v2-c2:latest \
   _cold-worker \
   --archive /handoff/transfer_package.tar.gz \
   --archive-sha256 "$ARCHIVE_SHA" \
